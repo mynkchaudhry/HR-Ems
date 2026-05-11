@@ -8,7 +8,7 @@
     "start": "cd backend && node server.js",
     "build": "cd frontend && npm run build",
     "postinstall": "npm run install:all",
-    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "install:all": "cd backend && npm install --include=dev && cd ../frontend && npm install --include=dev",
     "start:backend": "cd backend && npm start",
     "start:frontend": "cd frontend && npm run dev",
     "seed": "cd backend && npm run seed",

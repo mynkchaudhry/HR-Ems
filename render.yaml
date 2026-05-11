@@ -30,6 +30,11 @@ services:
         value: "20"
       - key: NODE_ENV
         value: production
+      # Without this, NODE_ENV=production makes npm skip devDependencies
+      # during the build step — vite (a devDep of frontend) wouldn't get
+      # installed and the build would fail with `vite: not found`.
+      - key: NPM_CONFIG_PRODUCTION
+        value: "false"
 
       # Generated once on first deploy; persists across deploys.
       - key: JWT_SECRET
