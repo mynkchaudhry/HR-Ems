@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    background:
+      radial-gradient(1200px 700px at 12% -10%, rgba(110,149,124,0.18), transparent 60%),
+      radial-gradient(900px 600px at 100% 0%, rgba(100,120,160,0.22), transparent 60%),
+      radial-gradient(800px 600px at 50% 110%, rgba(181,138,76,0.14), transparent 60%),
+      #EEF0F5;
+    background-attachment: fixed;
+  }
+  :focus-visible { outline: 2px solid #5B68A4; outline-offset: 2px; border-radius: 8px; }
+}
+
+@layer components {
+  .clay-card        { @apply rounded-clay bg-paper shadow-clay; }
+  .clay-card-sm     { @apply rounded-clay-sm bg-paper shadow-clay-sm; }
+  .clay-pill        { @apply rounded-full bg-paper shadow-clay-sm px-3 py-1.5 text-sm font-medium text-ink; }
+  .clay-btn         { @apply rounded-clay-sm bg-paper shadow-clay-sm hover:shadow-clay active:shadow-clay-press transition-all duration-200 px-5 py-3 font-semibold text-ink; }
+  .clay-btn-primary { @apply rounded-clay-sm bg-ink text-paper shadow-clay-sm hover:shadow-clay active:shadow-clay-press transition-all duration-200 px-5 py-3 font-semibold; }
+  .clay-input       { @apply rounded-clay-sm bg-canvas shadow-clay-press px-4 py-3 text-ink placeholder:text-muted/70 border-0 focus:outline-none focus:ring-2 focus:ring-brand-400/40 w-full; }
+  .clay-chip        { @apply rounded-full px-3 py-1 text-xs font-semibold tracking-wide; }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(91,97,122,0.25); border-radius: 9999px; }
+}

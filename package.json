@@ -1,0 +1,22 @@
+{
+  "name": "jft-ems",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JFT Employee Management System",
+  "scripts": {
+    "start": "concurrently -n backend,frontend -c blue.bold,green.bold --kill-others-on-fail \"cd backend && npm start\" \"cd frontend && npm run dev\"",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "seed": "cd backend && npm run seed",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "deploy:build": "npm run install:all && npm run build",
+    "deploy:start": "cd backend && node server.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

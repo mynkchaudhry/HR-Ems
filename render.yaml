@@ -1,0 +1,55 @@
+# Render blueprint — deploys JFT EMS as a single Node web service
+# that serves the React build from /frontend/dist and the API at /api/*.
+#
+# Deploy: push to GitHub, then in Render → New → Blueprint → point at this repo.
+# Render auto-detects this file and provisions the service below.
+#
+# Notes
+# - plan: free → web service sleeps after 15 min idle (≈30s cold start).
+# - Free tier filesystem is ephemeral: SQLite + uploaded photos reset on every
+#   deploy and on each container restart. The bootstrap re-creates the super
+#   admin automatically; on each fresh container you'll see the new temp
+#   password in the Render service logs (Logs tab) — or set SEED_ADMIN_PASSWORD
+#   below to use a stable one.
+
+services:
+  - type: web
+    name: jft-ems
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm run deploy:build
+    startCommand: npm run deploy:start
+    healthCheckPath: /api/health
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+      # Generated once on first deploy; persists across deploys.
+      - key: JWT_SECRET
+        generateValue: true
+
+      # Required in production (HTTPS) so the session cookie is marked Secure.
+      - key: COOKIE_SECURE
+        value: "true"
+
+      # Super-admin bootstrap. Set SEED_ADMIN_PASSWORD in the Render dashboard
+      # to keep the same password across redeploys. Leave it blank and a fresh
+      # random temp password is printed in the service logs each redeploy.
+      - key: SEED_ADMIN_USERNAME
+        value: superadmin
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+
+      # Groq AI extraction. Add your key in the Render dashboard.
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+
+      # Optional. Leave unset for single-service same-origin deploys.
+      # Only fill in if hosting the frontend on a separate domain.
+      # - key: CORS_ORIGIN
+      #   value: https://your-frontend.example.com

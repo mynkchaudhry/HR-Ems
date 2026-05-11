@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.local
+.DS_Store
+
+backend/db/jft.db
+backend/db/jft.db-journal
+backend/db/jft.db-shm
+backend/db/jft.db-wal
+backend/uploads/photos/*
+!backend/uploads/photos/.gitkeep
+
+frontend/dist/
+frontend/.vite/
+
+*.log
