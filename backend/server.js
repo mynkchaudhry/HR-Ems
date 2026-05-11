@@ -7,7 +7,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
-dotenv.config();
+// In production (Render injects env vars directly) the .env file usually doesn't exist.
+// Silence the warning by passing a missing path explicitly when not present.
+dotenv.config({ quiet: true });
 
 if (!process.env.JWT_SECRET) {
   console.error('FATAL: JWT_SECRET is not set. Copy .env.example to .env and set a value.');

@@ -19,11 +19,15 @@ services:
     plan: free
     region: oregon
     branch: main
-    buildCommand: npm run deploy:build
-    startCommand: npm run deploy:start
+    # postinstall in root package.json installs backend + frontend deps,
+    # so the simple Render default flow ("install + build") works as-is.
+    buildCommand: npm install && npm run build
+    startCommand: npm start
     healthCheckPath: /api/health
 
     envVars:
+      - key: NODE_VERSION
+        value: "20"
       - key: NODE_ENV
         value: production
 
